@@ -3,24 +3,30 @@
 # ============================================================
 
 # 抓取日期范围（YYYYMMDD 或 'today'）
+# 增量模式下，start 仅用于首次抓取，后续自动从最后日期续接
 start: "20190101"
 end: "today"
 
 # 股票清单 CSV 路径（需含 ts_code 与 symbol 列）
-stocklist: "./pipeline/stocklist.csv"
+stocklist: "./pipeline/stocklist_no_st.csv"
 
 # 排除板块，可选值：
 #   gem  — 创业板（300/301 开头，后缀 .SZ）
 #   star — 科创板（688 开头，后缀 .SH）
 #   bj   — 北交所（4/8 开头，后缀 .BJ）
 # 如需全部保留，设为空列表 []
-exclude_boards:
-  - gem
-  - star
-  - bj
+# 当前配置：包含创业板、科创板、北交所，仅排除 ST
+exclude_boards: []
 
-# K线数据输出目录
+# K 线 数据输出目录
 out: "./data/raw"
 
 # 并发下载线程数
-workers: 8
+workers: 4
+
+# 增量更新模式：true=只拉取缺失数据，false=全量覆盖
+incremental: true
+
+# 最大补数据天数（防止一次性拉取太久远数据导致限流）
+# 设为 null 表示不限制
+max_fetch_days: 120

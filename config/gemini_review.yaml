@@ -13,14 +13,14 @@ output_dir: data/review
 # 提示词文件
 prompt_path: agent/prompt.md
 
-# Gemini 模型名称
-model: gemini-3.1-pro-preview
+# 模型名称
+model: qwen3.5-plus
 
 # 相邻 API 调用间隔（秒）
 request_delay: 5
 
 # true: 跳过已存在单股 JSON（断点续跑）
-skip_existing: false
+skip_existing: true
 
 # 推荐最小分数门槛
 suggest_min_score: 4.0
