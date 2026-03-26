@@ -83,7 +83,7 @@ class QwenReviewer(BaseReviewer):
             print("[ERROR] 未找到环境变量 DASHSCOPE_API_KEY，请先设置后重试。", file=sys.stderr)
             sys.exit(1)
         
-        base_url = os.environ.get("DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
+        base_url = os.environ.get("DASHSCOPE_BASE_URL", "https://coding.dashscope.aliyuncs.com/v1")
         
         self.client = OpenAI(
             api_key=api_key,

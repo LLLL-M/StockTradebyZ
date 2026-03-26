@@ -64,29 +64,77 @@ pip install -r requirements.txt
 
 ### 3.3 设置环境变量
 
-Windows PowerShell（永久写入）：
+#### 方法一：使用 .env 配置文件（推荐）
 
-~~~powershell
-[Environment]::SetEnvironmentVariable("TUSHARE_TOKEN", "你的TushareToken", "User")
-[Environment]::SetEnvironmentVariable("GEMINI_API_KEY", "你的GeminiApiKey", "User")
-~~~
+复制 `.env.example` 文件并填写您的 API 密钥：
+
+```bash
+cp .env.example .env
+# 编辑 .env 文件，填入您的 API 密钥
+```
+
+.env 文件内容示例：
+```env
+# Tushare API Token for stock data
+TUSHARE_TOKEN=your_tushare_token_here
+
+# Qwen API Configuration for AI analysis  
+QWEN_API_KEY=your_qwen_api_key_here
+QWEN_API_URL=https://coding.dashscope.aliyuncs.com/v1
+```
+
+#### 方法二：直接设置环境变量
+
+**Linux/macOS:**
+```bash
+export TUSHARE_TOKEN="your_tushare_token"
+export QWEN_API_KEY="your_qwen_api_key"
+export QWEN_API_URL="https://coding.dashscope.aliyuncs.com/v1"
+```
+
+**Windows PowerShell:**
+```powershell
+[Environment]::SetEnvironmentVariable("TUSHARE_TOKEN", "your_tushare_token", "User")
+[Environment]::SetEnvironmentVariable("QWEN_API_KEY", "your_qwen_api_key", "User")
+[Environment]::SetEnvironmentVariable("QWEN_API_URL", "https://coding.dashscope.aliyuncs.com/v1", "User")
+```
 
 写入后请重开终端，环境变量才会在新会话中生效。
 
-### 3.4 运行一键脚本
+### 3.4 运行项目
+
+#### 方法一：使用启动脚本（推荐）
+
+项目提供了便捷的启动脚本 `start.sh`：
+
+```bash
+# 完整运行（默认）
+./start.sh
+
+# 仅拉取数据
+./start.sh --fetch-only
+
+# 跳过数据拉取，直接进行分析
+./start.sh --skip-fetch
+
+# 从指定步骤开始（1-4）
+./start.sh --start-from 3
+```
+
+#### 方法二：直接运行 Python 脚本
 
 在项目根目录执行：
 
-~~~bash
-python run_all.py
-~~~
+```bash
+python3 run_all.py
+```
 
 常用参数：
 
-~~~bash
-python run_all.py --skip-fetch
-python run_all.py --start-from 3
-~~~
+```bash
+python3 run_all.py --skip-fetch
+python3 run_all.py --start-from 3
+```
 
 参数说明：
 
@@ -134,10 +182,10 @@ python dashboard/export_kline_charts.py
 
 输出到 data/kline/选股日期，图像命名为 代码_day.jpg。
 
-### 步骤 4：Gemini 图表复评
+### 步骤 4：Qwen 图表复评
 
 ~~~bash
-python agent/gemini_review.py
+python agent/qwen_review.py
 ~~~
 
 可选参数示例：
@@ -172,10 +220,12 @@ python agent/gemini_review.py --config config/gemini_review.yaml
 
 在 [config/gemini_review.yaml](config/gemini_review.yaml) 中可调整：
 
-- model：模型名称
+- model：模型名称（当前配置为 qwen3.5-plus）
 - request_delay：调用间隔（防限流）
 - skip_existing：是否断点续跑
 - suggest_min_score：推荐分数门槛
+
+**注意：** 项目已从 Gemini 迁移到 Qwen 模型，请确保配置了正确的 Qwen API 密钥。
 
 ---
 
@@ -210,10 +260,11 @@ data/review/日期/suggestion.json
 - 确认已安装 kaleido
 - 重新安装：pip install -U kaleido
 
-### Q3：Gemini 运行失败
+### Q3：Qwen 运行失败
 
-- 检查 GEMINI_API_KEY 是否设置
+- 检查 QWEN_API_KEY 和 QWEN_API_URL 是否正确设置
 - 观察是否命中限流，可提高 request_delay
+- 确认 API 密钥是否有足够的配额
 
 ### Q4：没有候选股票
 

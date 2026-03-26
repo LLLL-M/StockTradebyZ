@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 run_all.py
 ~~~~~~~~~~
@@ -10,9 +12,9 @@ run_all.py
   步骤 5  打印推荐购买的股票
 
 用法：
-    python run_all.py
-    python run_all.py --skip-fetch     # 跳过行情下载（已有最新数据时）
-    python run_all.py --start-from 3   # 从第 3 步开始（跳过前两步）
+    python3 run_all.py
+    python3 run_all.py --skip-fetch     # 跳过行情下载（已有最新数据时）
+    python3 run_all.py --start-from 3   # 从第 3 步开始（跳过前两步）
 """
 from __future__ import annotations
 
